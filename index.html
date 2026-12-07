@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林心悠 Amber｜初二中文大測一・溫習與模擬測驗室</title>
+<meta name="description" content="專為林心悠 Amber 設計的初二第二段中文大測一互動溫習及模擬測驗網站，涵蓋名句、成語、惡蚊、中國文學常識、澳門非遺及語基默寫。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef;
+  --bg-card:#ffffff;
+  --bg-soft:#f3ece0;
+  --ink:#1e242b;
+  --ink-muted:#5a6470;
+  --seal:#c43b33;
+  --seal-soft:#fdecea;
+  --jade:#1b7a58;
+  --jade-soft:#e6f6ef;
+  --gold:#d48806;
+  --gold-soft:#fff7e0;
+  --indigo:#2c4a70;
+  --indigo-soft:#ebf1f8;
+  --border:#e6dccb;
+  --shadow:0 8px 24px rgba(45,35,20,.07);
+  --shadow-lg:0 14px 36px rgba(45,35,20,.12);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  background-image:radial-gradient(rgba(180,155,120,.14) 1px,transparent 1px);
+  background-size:22px 22px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.serif{font-family:'Noto Serif TC',serif;letter-spacing:.02em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+
+/* Top Header */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,246,239,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:1080px;margin:0 auto;padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-seal{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--seal);color:#fff;
+  display:grid;place-items:center;
+  font-family:'Noto Serif TC',serif;font-weight:900;font-size:19px;
+  box-shadow:0 4px 10px rgba(196,59,51,.28);
+  transition:transform .25s ease;
+}
+.brand-seal:hover{transform:rotate(-6deg) scale(1.06)}
+.brand-title{font-weight:900;font-size:16px;line-height:1.2}
+.brand-sub{font-size:12px;color:var(--ink-muted)}
+.top-controls{display:flex;align-items:center;gap:8px}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 13px;border-radius:999px;
+  background:var(--bg-card);border:1px solid var(--border);
+  font-size:13px;font-weight:600;
+  transition:all .18s ease;
+}
+.pill-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.pill-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Nav Tabs */
+.nav-wrap{
+  max-width:1080px;margin:0 auto;padding:8px 16px 0;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+}
+.nav-wrap::-webkit-scrollbar{display:none}
+.nav-tab{
+  flex:0 0 auto;
+  padding:10px 16px;border-radius:12px 12px 0 0;
+  font-size:14px;font-weight:700;color:var(--ink-muted);
+  border:1px solid transparent;border-bottom:none;
+  transition:all .2s ease;display:inline-flex;align-items:center;gap:6px;
+}
+.nav-tab:hover{color:var(--ink);background:rgba(255,255,255,.55)}
+.nav-tab.active{
+  color:var(--seal);background:var(--bg-card);
+  border-color:var(--border);box-shadow:0 -4px 12px rgba(0,0,0,.03);
+}
+.badge{
+  font-size:11px;padding:1px 7px;border-radius:999px;
+  background:var(--seal-soft);color:var(--seal);font-weight:700;
+}
+
+/* Main Container */
+.container{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+
+/* Cards & Grids */
+.card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+  animation:fadeUp .32s ease both;
+}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+
+/* Hero Banner */
+.hero{
+  background:linear-gradient(135deg,#fffdf9 0%,#f7efe2 100%);
+  border:1px solid var(--border);border-radius:20px;
+  padding:24px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;
+  margin-bottom:20px;
+}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,3.2vw,30px);color:var(--ink)}
+.hero p{margin:0 0 14px;color:var(--ink-muted);font-size:15px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;
+  transition:all .18s cubic-bezier(.22,1,.36,1);
+}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--seal);color:#fff;box-shadow:0 6px 16px rgba(196,59,51,.25)}
+.btn-primary:hover{background:#b1322b;transform:translateY(-2px)}
+.btn-jade{background:var(--jade);color:#fff;box-shadow:0 6px 16px rgba(27,122,88,.22)}
+.btn-jade:hover{background:#156347;transform:translateY(-2px)}
+.btn-outline{background:var(--bg-card);border:1px solid var(--border);color:var(--ink)}
+.btn-outline:hover{background:var(--bg-soft);transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 6px 16px rgba(212,136,6,.24)}
+.btn-sm{padding:6px 12px;font-size:13px;border-radius:9px}
+
+/* Progress Ring / Goal Box */
+.goal-box{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:16px;padding:18px;text-align:center;
+}
+.goal-score{font-size:38px;font-weight:900;font-family:'Noto Serif TC',serif;color:var(--seal);line-height:1.1}
+.goal-score.passed{color:var(--jade)}
+.progress-track{
+  height:11px;background:var(--bg-soft);border-radius:999px;overflow:hidden;margin:10px 0 6px;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--seal),var(--gold));
+  border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1);
+}
+.progress-fill.passed{background:linear-gradient(90deg,var(--jade),#34b384)}
+
+/* Tags */
+.tag{
+  display:inline-block;padding:3px 10px;border-radius:999px;
+  font-size:12px;font-weight:700;margin-right:6px;
+}
+.tag-core{background:var(--seal-soft);color:var(--seal)}
+.tag-jade{background:var(--jade-soft);color:var(--jade)}
+.tag-gold{background:var(--gold-soft);color:#9a5d00}
+.tag-indigo{background:var(--indigo-soft);color:var(--indigo)}
+
+/* Flip Cards */
+.study-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filter-chip{
+  padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;
+  background:var(--bg-card);border:1px solid var(--border);color:var(--ink-muted);
+  transition:all .16s ease;
+}
+.filter-chip.active{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.flip-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:16px;
+  padding:18px;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  position:relative;overflow:hidden;
+}
+.flip-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#d2c2aa}
+.flip-card.flipped{background:#fffdf8;border-color:var(--jade)}
+.flip-hint{font-size:12px;color:var(--ink-muted);margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.flip-answer{
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);
+  animation:fadeUp .22s ease;
+}
+
+/* Article interactive highlights */
+.passage-box{
+  background:#fffdf9;border:1px solid var(--border);border-radius:16px;
+  padding:22px;font-size:16.5px;line-height:1.95;
+}
+.vocab-hl{
+  background:var(--gold-soft);border-bottom:2px solid var(--gold);
+  padding:0 4px;border-radius:4px;cursor:pointer;font-weight:700;
+  transition:background .15s;
+}
+.vocab-hl:hover{background:#ffe599}
+.vocab-popup{
+  margin-top:14px;padding:14px 16px;border-radius:12px;
+  background:var(--indigo-soft);border-left:4px solid var(--indigo);
+  animation:fadeUp .2s ease;
+}
+
+/* Recitation */
+.recite-text{
+  background:#fffdf9;border:1px solid var(--border);border-radius:14px;
+  padding:20px;font-family:'Noto Serif TC',serif;font-size:19px;line-height:2.1;
+  white-space:pre-wrap;
+}
+.blank-char{
+  display:inline-block;min-width:1.15em;border-bottom:2px solid var(--seal);
+  margin:0 1px;text-align:center;color:transparent;user-select:none;
+  cursor:pointer;border-radius:3px;transition:all .15s;
+}
+.blank-char.peek{color:var(--seal);background:var(--seal-soft)}
+
+/* Quiz & Exam */
+.quiz-header{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  margin-bottom:14px;
+}
+.timer-pill{
+  padding:6px 14px;border-radius:999px;font-weight:800;font-variant-numeric:tabular-nums;
+  background:var(--seal-soft);color:var(--seal);
+}
+.combo-pill{
+  padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px;
+  background:var(--gold-soft);color:#9a5d00;
+  animation:popIn .25s ease;
+}
+.option-btn{
+  width:100%;text-align:left;padding:13px 16px;margin-bottom:10px;
+  border-radius:12px;border:1.5px solid var(--border);background:var(--bg-card);
+  font-size:15px;font-weight:500;display:flex;align-items:flex-start;gap:10px;
+  transition:all .16s ease;
+}
+.option-btn:hover:not(:disabled){border-color:var(--indigo);background:var(--indigo-soft);transform:translateX(3px)}
+.option-btn.correct{border-color:var(--jade);background:var(--jade-soft);color:#0f5138;font-weight:700;animation:popIn .25s ease}
+.option-btn.wrong{border-color:var(--seal);background:var(--seal-soft);color:#8a1f1a;animation:shake .35s ease}
+.opt-letter{
+  flex:0 0 26px;height:26px;border-radius:8px;background:var(--bg-soft);
+  display:grid;place-items:center;font-weight:800;font-size:13px;
+}
+.feedback-box{
+  margin-top:14px;padding:16px;border-radius:14px;border:1px solid var(--border);
+  background:var(--bg-soft);animation:fadeUp .22s ease;
+}
+.short-input{
+  width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);
+  font-size:16px;background:#fff;margin-bottom:10px;
+}
+.short-input:focus{outline:none;border-color:var(--indigo)}
+
+/* Matching Game */
+.match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.match-tile{
+  min-height:84px;padding:12px;border-radius:14px;
+  background:var(--bg-card);border:2px solid var(--border);
+  display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;
+  transition:all .18s ease;box-shadow:0 4px 10px rgba(0,0,0,.04);
+}
+.match-tile:hover:not(.matched){transform:translateY(-2px);border-color:var(--indigo)}
+.match-tile.selected{border-color:var(--gold);background:var(--gold-soft);transform:scale(1.03)}
+.match-tile.matched{border-color:var(--jade);background:var(--jade-soft);color:var(--jade);opacity:.65;cursor:default}
+.match-tile.err{border-color:var(--seal);background:var(--seal-soft);animation:shake .32s ease}
+
+/* Certificate */
+.certificate{
+  background:linear-gradient(135deg,#fffef9 0%,#fdf5e2 100%);
+  border:3px double var(--gold);border-radius:20px;padding:28px;text-align:center;
+  position:relative;box-shadow:var(--shadow-lg);
+}
+.cert-seal{
+  width:72px;height:72px;border-radius:50%;background:var(--seal);color:#fff;
+  margin:0 auto 12px;display:grid;place-items:center;font-family:'Noto Serif TC',serif;
+  font-size:24px;font-weight:900;box-shadow:0 6px 18px rgba(196,59,51,.3);
+}
+
+/* Confetti Canvas */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+@media print{.topbar,.nav-wrap,.no-print{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-seal" id="sealLogo" title="點我聽聽清脆木魚聲">文</div>
+      <div>
+        <div class="brand-title">林心悠 Amber｜初二中文大測一</div>
+        <div class="brand-sub">第二段溫習室・互動記憶・90分模擬通關挑戰</div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <button class="pill-btn active" id="soundToggle" title="開啟或關閉互動音效">🔊 音效：開</button>
+      <button class="pill-btn" id="voiceBtn" title="查看粵語／普通話朗讀提示">🗣️ 語音朗讀可用</button>
+    </div>
+  </div>
+  <nav class="nav-wrap" id="navTabs"></nav>
+</header>
+
+<main class="container" id="app"></main>
+
+<script>
+/* =========================
+   1. 音效與煙花引擎 (Web Audio API + Canvas)
+   ========================= */
+const SFX = (() => {
+  let ctx = null;
+  let enabled = true;
+  function getCtx() {
+    if (!enabled) return null;
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, dur, type = 'sine', vol = 0.14, delay = 0) {
+    const c = getCtx();
+    if (!c) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, c.currentTime + delay);
+    g.gain.setValueAtTime(0.001, c.currentTime + delay);
+    g.gain.exponentialRampToValueAtTime(vol, c.currentTime + delay + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + delay + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime + delay);
+    o.stop(c.currentTime + delay + dur + 0.02);
+  }
+  return {
+    get enabled() { return enabled; },
+    toggle() { enabled = !enabled; if (enabled) this.click(); return enabled; },
+    click() { tone(560, 0.07, 'triangle', 0.09); },
+    flip() { tone(420, 0.06, 'sine', 0.08); tone(640, 0.08, 'sine', 0.08, 0.04); },
+    correct(combo = 1) {
+      const base = 523.25 * Math.pow(1.05946, Math.min(combo - 1, 6));
+      tone(base, 0.14, 'triangle', 0.15, 0);
+      tone(base * 1.25, 0.16, 'triangle', 0.15, 0.07);
+      tone(base * 1.5, 0.24, 'sine', 0.16, 0.14);
+    },
+    wrong() {
+      tone(220, 0.16, 'sawtooth', 0.08, 0);
+      tone(185, 0.24, 'sawtooth', 0.08, 0.11);
+    },
+    win() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const times = [0, 0.11, 0.22, 0.34, 0.52, 0.65];
+      notes.forEach((f, i) => tone(f, i === 5 ? 0.45 : 0.16, 'triangle', 0.18, times[i]));
+    }
+  };
+})();
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#c43b33', '#1b7a58', '#d48806', '#2c4a70', '#e87a90'];
+  let pieces = Array.from({ length: 130 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 200,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 6,
+    vx: (Math.random() - 0.5) * 5,
+    vy: 3 + Math.random() * 4.5,
+    rot: Math.random() * 360,
+    vr: (Math.random() - 0.5) * 10,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.06;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    pieces = pieces.filter(p => p.y < canvas.height + 30);
+    if (pieces.length) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(frame);
+}
+
+function speakText(text, lang = 'zh-HK') {
+  if (!('speechSynthesis' in window)) return alert('此瀏覽器暫不支援語音朗讀');
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+/* =========================
+   2. 完整課程資料 (嚴格依據 5 份附件 + 測驗範圍圖補充)
+   ========================= */
+const QUOTES_CORE = [
+  { id:1, text:'何夜無月？何處無竹柏？但少閑人如吾兩人者耳。', source:'蘇軾《記承天寺夜遊》', meaning:'哪一夜沒有月光？哪裡沒有竹子和柏樹？只是缺少像我們兩個這樣的閑人罷了。', canto:'記住「閑人」係蘇軾自嘲被貶仍有雅興賞月，留意「柏」同「閑」字寫法！' },
+  { id:2, text:'庭下如積水空明，水中藻、荇交橫，蓋竹柏影也。', source:'蘇軾《記承天寺夜遊》', meaning:'庭院中的月光宛如積水般清澈透明，水中水草交錯縱橫，原來是竹子和柏樹的影子。', canto:'「積水空明」寫月光、「藻荇交橫」比喻竹柏影，冇一個「月」字但處處係月色！' },
+  { id:3, text:'天時不如地利，地利不如人和。', source:'《孟子・得道多助，失道寡助》', meaning:'有利的天時比不上有利的地勢，有利的地勢比不上人心團結。', canto:'孟子核心論點：人心所向（人和）最重要！' },
+  { id:4, text:'以天下之所順，攻親戚之所畔。', source:'《孟子・得道多助，失道寡助》', meaning:'憑藉天下人都歸順的力量，去攻打連親屬都背叛的君主。', canto:'留意「畔」通「叛」（背叛），寫默寫千祈唔好寫錯「叛」字！' },
+  { id:5, text:'居天下之廣居，立天下之正位，行天下之大道。', source:'《孟子・富貴不能淫》', meaning:'住在天下最寬廣的住宅（仁），站在天下最純正的位置（禮），走天下最光明的大路（義）。', canto:'排比句：「廣居」＝仁、「正位」＝禮、「大道」＝義。' },
+  { id:6, text:'富貴不能淫，貧賤不能移，威武不能屈。此之謂大丈夫。', source:'《孟子・富貴不能淫》', meaning:'富貴不能使他迷惑，貧賤不能使他改變節操，威武不能使他屈服，這才叫做大丈夫。', canto:'「淫、移、屈」三個動詞要記實，係大丈夫精神嘅標準定義！' },
+  { id:7, text:'以君之力，曾不能損魁父之丘，如太行、王屋何？且焉置土石？', source:'《列子・愚公移山》', meaning:'憑你的力氣，連魁父這樣的小山丘都不能削平，又能把太行、王屋二山怎麼樣呢？況且把土石放到哪裡去？', canto:'智叟質疑愚公嘅兩句反問：留意「曾（竟）」、「魁父」、「太行（音杭）」、「焉（哪裡）」。' },
+  { id:8, text:'子子孫孫無窮匱也，而山不加增，何苦而不平？', source:'《列子・愚公移山》', meaning:'子子孫孫沒有窮盡，然而山不會再增高，何必擔心挖不平呢？', canto:'愚公反駁智叟：人無窮而山有限，留意「匱」同「何苦（何愁／擔心）」。' }
+];
+
+const QUOTES_EXTRA = [
+  { id:9, text:'軍中聞將軍令，不聞天子之詔。', source:'司馬遷《周亞夫軍細柳》', meaning:'軍營中只聽從將軍的命令，不聽從皇帝的詔令。' },
+  { id:10, text:'介冑之士不拜，請以軍禮見。', source:'司馬遷《周亞夫軍細柳》', meaning:'穿戴盔甲的將士不方便行跪拜禮，請允許用軍禮參見。' },
+  { id:11, text:'閉之，則右刻「山高月小，水落石出」，左刻「清風徐來，水波不興」，石青糝之。', source:'魏學洢《核舟記》', meaning:'關上窗戶，右邊刻著蘇軾《後赤壁賦》名句，左邊刻著《前赤壁賦》名句，用石青塗在字上。' },
+  { id:12, text:'佛印絕類彌勒，袒胸露乳，矯首昂視。', source:'魏學洢《核舟記》', meaning:'佛印極像彌勒佛，敞開胸懷露出胸膛，抬頭仰望。' },
+  { id:13, text:'惠子曰：「子非魚，安知魚之樂？」莊子曰：「子非我，安知我不知魚之樂？」', source:'《莊子與惠子游於濠梁之上》', meaning:'惠子問莊子不是魚怎知魚樂，莊子反問惠子不是自己怎知自己不知魚樂。' },
+  { id:14, text:'我非子，固不知子矣；子固非魚也，子之不知魚之樂，全矣！', source:'《莊子與惠子游於濠梁之上》', meaning:'惠子順著莊子邏輯反駁：我不是你固然不知你；你不是魚，不知魚之樂就完全確定了。' },
+  { id:15, text:'雖有至道，弗學，不知其善也。', source:'《雖有嘉肴》', meaning:'即使有最好的道理，不去學習，就不知道它的好處。' },
+  { id:16, text:'知不足，然後能自反也；知困，然後能自強也。', source:'《雖有嘉肴》', meaning:'知道自己的不足，然後才能自我反省；知道自己困惑的地方，然後才能自我勉勵奮發。' },
+  { id:17, text:'大道之行也，天下爲公，選賢與能，講信修睦。', source:'《大道之行也》', meaning:'在大道實行的時代，天下為眾人共有，選拔賢能的人，講求誠信，培養和睦氣氛。' },
+  { id:18, text:'老吾老，以及人之老；幼吾幼，以及人之幼。', source:'《孟子・梁惠王上》', meaning:'敬愛自己的長輩，推及敬愛別人的長輩；愛護自己的晚輩，推及愛護別人的晚輩。' },
+  { id:19, text:'故人不獨親其親，不獨子其子，使老有所終，壯有所用，幼有所長，鰥、寡、孤、獨、廢疾者皆有所養。', source:'《大道之行也》', meaning:'因此人們不單只親愛自己的父母、疼愛自己的子女，使老年人安享晚年，壯年人發揮才幹，幼年人健康成長，弱勢群體都得到供養。' },
+  { id:20, text:'貨惡其棄於地也，不必藏於己；力惡其不出於身也，不必爲己。', source:'《大道之行也》', meaning:'財物厭惡它被拋棄在地上，但不必私藏在自己手裡；力氣厭惡它不從自己身上使出來，但也不必為自己謀私利。' },
+  { id:21, text:'世有伯樂，然後有千里馬。', source:'韓愈《馬說》', meaning:'世上先有善於相馬的伯樂，然後才會有千里馬被發現。' },
+  { id:22, text:'千里馬常有，而伯樂不常有。', source:'韓愈《馬說》', meaning:'千里馬經常有，但賞識人才的伯樂卻不常有。' },
+  { id:23, text:'故雖有名馬，祗辱於奴隸人之手，駢死於槽櫪之間，不以千里稱也。', source:'韓愈《馬說》', meaning:'所以即使有名貴的馬，也只能在僕役手中受屈辱，跟普通馬一起死在馬廄裡，不能以千里馬著稱。' },
+  { id:24, text:'策之不以其道，食之不能盡其材，鳴之而不能通其意。', source:'韓愈《馬說》', meaning:'驅使它不按照正確方法，餵養它不能竭盡它的才能，它鳴叫卻不能明白它的意思。' }
+];
+
+const IDIOM_PAIRS = [
+  { id:54, pair:'浮光掠(粵音略)影 ／ 走馬觀花', same:'都表示印象不深。', diff:'「浮光掠影」形容事物給人留下的印象不深（側重印象）；「走馬觀花」比喻粗略地觀察事物（側重觀察方式）。', q:'哪個成語比喻「粗略地觀察事物」？', ans:'走馬觀花', other:'浮光掠影' },
+  { id:55, pair:'改過自新 ／ 痛改前非', same:'都有「改正錯誤」的意思。', diff:'「改過自新」側重未來，強調重新做人；「痛改前非」側重過去，強調改正錯誤的徹底性。', q:'哪個成語側重過去，強調改正錯誤的徹底性？', ans:'痛改前非', other:'改過自新' },
+  { id:56, pair:'改邪歸正 ／ 棄暗投明', same:'都指從壞的方面轉到好的方面。', diff:'「改邪歸正」側重指不再做壞事；「棄暗投明」側重指與黑暗勢力斷絕關係，走上光明的道路。', q:'哪個成語側重「與黑暗勢力斷絕關係，走上光明的道路」？', ans:'棄暗投明', other:'改邪歸正' },
+  { id:57, pair:'苟(gǒu 粵音九)且偷安 ／ 得過且過', same:'都形容只圖眼前，不顧將來。', diff:'「苟且偷安」側重貪圖眼前安逸；「得過且過」側重敷衍地過日子，對工作不負責任。', q:'哪個成語側重「敷衍地過日子，對工作不負責任」？', ans:'得過且過', other:'苟且偷安' }
+];
+
+const IDIOMS_KEY = [
+  { id:98, word:'老態龍鍾', pinyin:'lǎo tài lóng zhōng', meaning:'形容年老體弱、行動不靈便的樣子。龍鍾，身體衰老、行動不靈便。', canto:'記住「龍鍾」唔係隻鐘，係解作年老行動唔靈便！' },
+  { id:99, word:'李代桃僵', pinyin:'lǐ dài táo jiāng', meaning:'語出古樂府《雞鳴》，後借指以此代彼或代人受過。', canto:'李樹代桃樹受蟲咬而枯死 → 借指「代人受過」或以此代彼。' },
+  { id:100, word:'瀝盡心血', pinyin:'lì jìn xīn xuè', meaning:'比喻付出了全部精力，用盡了自己畢生的精力。多形容為事業、工作、文藝創作等盡心竭力。瀝，滴。', canto:'「瀝」係一滴滴咁滴出嚟，成個心血都滴晒出嚟＝用盡畢生精力！' },
+  { id:101, word:'立竿見影', pinyin:'lì gān jiàn yǐng', meaning:'比喻立見功效。', canto:'企起支竹竿即刻見到影 → 比喻即刻見效！' },
+  { id:102, word:'另請高明', pinyin:'lìng qǐng gāo míng', meaning:'另外請一個較高明的人，意即不想受委托或聘請。', canto:'客氣咁拒絕委託：「你搵過第二個更叻嘅人啦」。' },
+  { id:103, word:'絡繹(粵音液)不絕', pinyin:'luò yì bù jué', meaning:'形容行人、馬、車、船來來往往，連接不斷。絡繹，前後相接，連續不斷。', canto:'留意「繹」粵音「液」，唔好讀錯「譯」嘅其他聲調！' },
+  { id:104, word:'麻木不仁', pinyin:'má mù bù rén', meaning:'肢體麻痺，沒有感覺，形容對外界的事物反應遲鈍或漠不關心。', canto:'「不仁」原指肢體麻痺冇知覺，引申為對人對事冷漠麻木。' },
+  { id:105, word:'馬革裹(粵音果)屍', pinyin:'mǎ gé guǒ shī', meaning:'用馬皮把屍體包裹起來，指將士戰死於戰場。革，皮。', canto:'「革」＝皮革；「裹」粵音「果」，唔好寫錯做「裏」！' },
+  { id:106, word:'美不勝收', pinyin:'měi bù shèng shōu', meaning:'美好的東西太多，一時看不過來。勝，盡。', canto:'「勝」喺度讀平聲（或解作「盡」），即係靚到睇唔晒、收唔盡！' }
+];
+
+const EWEN_DATA = {
+  author: '冼為鏗（男），曾任澳門中華學生聯合總會第一屆主席、中華教育會理事長，並當選第四、五屆全國人大代表。1981年任職於南光公司，先後任新華社宣傳文體部副部長、業務顧問，廣東省第八屆人大代表、第九屆人大常委。著有《談文字　說古今》第一至第五集。',
+  guide: '作者對蚊深惡痛絕，每次與蚊搏鬥情節並不雷同，使文章波瀾起伏、引人入勝。最後引述魯迅討厭蚊子（吸血後還在嗡嗡大發議論），並慨嘆「整個環境都藏污納垢，正是蚊蟲滋生的溫床，要想牠們絕子絕孫，談何容易？」，留下深刻思考空間（借蚊諷世／以小見大）。',
+  vocab: {
+    '意興闌珊': '興致低落、將盡。原本讀書的情趣被蚊子弄得全無興致。',
+    '蓄勢待敵': '積蓄力量，準備對付敵人（把蚊子當成敵人，幽默又傳神）。',
+    '清靜寧謐': '清靜安寧。搬到六樓陽光充足後的心境對比。',
+    '耀武揚威': '炫耀武力，顯示威風。擬人手法寫蚊子吸血後得意的樣子。',
+    '束手無策': '一點辦法也沒有。面對無眠之夜的無奈。',
+    '翻箱倒篋': '翻遍箱子和竹篋（小箱子），形容到處翻找（搵電子蚊香器）。',
+    '藏污納垢': '比喻包容或隱藏著許多壞人壞事或污穢事物。本文由環境衛生隱喻社會不良風氣。',
+    '絕子絕孫': '指徹底消滅、斷絕後代。文中反問「談何容易」，點出治本之難。'
+  },
+  paragraphs: [
+    '十多年前，我住的地方近山而且是在樓下，既潮濕又多蚊。一到夏天，晚上總不得安寧，一邊看書，一邊用扇子趕蚊，如果被牠偷襲得逞，皮膚痕癢難受，一邊抓癢，一邊就想打蚊，決心要報仇雪恨，讀書的情趣早已被弄得【意興闌珊】了。那時候，一聽到嗡嗡的蚊聲，便引起極大的仇恨心理，兩隻眼睛向空中搜索，兩個巴掌【蓄勢待敵】，一發現敵蹤，便隨時拍擊。',
+    '近幾年，我搬到現在的住處，樓高第六層，附近既沒有雜樹草叢，加上陽光充足，晚上聽不到蚊聲嗡嗡，頓時感到得大自在，【清靜寧謐】，讀起書來似乎更平添一點閒適的樂趣。',
+    '最近一個月，有好幾晚我都被蚊子叮咬，痕癢難當。蚊子吸血之後，還在耳邊嗡嗡叫，是示威，是發出勝利的狂嘯，還是作神經性的騷擾？我的雙手在黑暗中揮拍，希望能命中目標。不久，耳邊又響起了警報，我恨得咬牙切齒，橫豎也睡不着，索性亮了燈，瞪大一雙睡眼，細心檢視每一處空間，務求追尋惡蚊的蹤跡。忽然在牆上發現一個小黑點，我以為是小小的污垢，用手嘗試把它拂去。嗡的一聲，一隻蚊子從掌心衝飛逃竄。定睛沿着牠的飛行路線跟蹤搜索，幾個迴旋之後，倏地不見了牠的影蹤。我不甘心這小小的惡蚊得意忘形，仍然在空中四處注視。一直折騰了十多分鐘，結果徒勞無功，只得熄燈就寢。不久，惡蚊又在【耀武揚威】地嗡嗡大叫，這一夜，我就被這小小的傢伙所困擾，一直得不到休息。',
+    '經過幾個無眠之夜，我被這些惡蚊弄得【束手無策】，只得求助於蚊香。那裡知道，經過幾年耳根清靜的優哉悠哉的生活，我竟然忍受不住蚊香的氣味，一直到深夜，耳邊聽不到嗡嗡的鳴叫，但鼻子就感到異樣的刺激，全無睡意。我祗得將蚊香熄滅，作好被惡蚊侵襲的心理準備。由於精神實在困倦，倒頭便睡，第二天醒來，手臂佈上了幾個蚊叮的紅點，說明惡蚊晚上又在肆虐。',
+    '我想起了幾年前曾買過一盒電子蚊香器，由於搬到現址已經閑置多時，我於是【翻箱倒篋】，四處找尋。好不容易才在一個紙盒中把它找了出來。這幾晚，我就靠電子蚊香才能驅除惡蚊，獲得安睡。',
+    '魯迅先生素來討厭蚊子，認為牠吸吮人血之後，還在嗡嗡連聲，大發議論，非常可惡。經過這一個月被惡蚊的折磨，我對此深有同感，恨不得把這些害人蟲消滅乾淨。無奈整個環境到處都【藏污納垢】，正是蚊蟲滋生的溫床，要想牠們【絕子絕孫】，談何容易？'
+  ]
+};
+
+const CULTURE_ITEMS = [
+  // 近現當代作品 (6)
+  { cat:'近現當代作品', title:'《狂人日記》', key:'魯迅｜1918年4月寫・5月《新青年》發表', detail:'中國現代文學史上第一篇白話文短篇小說，也是魯迅第一篇白話小說。借「狂人」視角揭露封建禮教對人的壓迫，具深刻反封建意義。', tip:'關鍵字：魯迅、1918《新青年》、第一篇白話短篇小說、反封建禮教。' },
+  { cat:'近現當代作品', title:'《圍城》', key:'錢鍾書｜1947年上海晨光出版公司', detail:'風格獨特的諷刺長篇小說，被譽為「新儒林外史」。以抗戰時期為背景，通過方鴻漸等人的經歷，描寫知識分子的生活、婚戀、求職與精神困境，語言幽默機智。', tip:'關鍵字：錢鍾書、方鴻漸、「新儒林外史」、婚姻像圍城。' },
+  { cat:'近現當代作品', title:'《激流三部曲》', key:'巴金｜《家》《春》《秋》', detail:'長篇小說系列，以高家這一封建大家庭為中心，描寫封建大家庭的衰落與分化，反映青年一代對封建禮教的反抗和追求自由民主的新思想。其中《家》影響最大。', tip:'關鍵字：巴金、《家春秋》、高家、反封建求自由。' },
+  { cat:'近現當代作品', title:'《天龍八部》', key:'金庸｜武俠小說', detail:'書名取自佛教「天龍八部」，象徵芸芸眾生。以喬峯／蕭峯、段譽、虛竹為主要線索，多線敘事，涉及宋、遼、大理、西夏、吐蕃，描寫家國恩怨、民族矛盾與個人命運，具濃厚悲劇色彩。', tip:'關鍵字：金庸、喬峯/段譽/虛竹、佛教「天龍八部」象徵芸芸眾生。' },
+  { cat:'近現當代作品', title:'《老殘遊記》', key:'劉鶚（署名洪都百鍊生）｜清末四大譴責小說', detail:'正編20回，另有續集與外編殘稿。敘述江湖醫生「老殘」遊歷所見所聞，揭露晚清社會黑暗與官場弊病。劉鶚最著名的小說。', tip:'關鍵字：劉鶚、洪都百鍊生、清末四大譴責小說、江湖醫生老殘。' },
+  { cat:'近現當代作品', title:'《駱駝祥子》', key:'老舍｜1936-37連載・1939單行本', detail:'以20世紀20年代北洋軍閥統治下的北京為背景，講述青年人力車夫祥子原本勤勞樸實想買洋車，歷經多次打擊走向沉淪，揭示舊社會對底層勞動者的壓迫。', tip:'關鍵字：老舍、北京人力車夫祥子、揭示底層壓迫。' },
+  // 古代作品 (6)
+  { cat:'古代作品', title:'《百家姓》', key:'相傳成書於北宋初年｜四言句式', detail:'收錄姓氏五百多個（含單姓與複姓），採用四言句式，句句押韻，便於兒童誦讀和識字。「三百千」之一。', tip:'關鍵字：北宋初年、五百多姓氏、四言押韻。' },
+  { cat:'古代作品', title:'《千字文》', key:'南朝梁・周興嗣｜一千不重複漢字', detail:'相傳梁武帝命周興嗣從王羲之書法中選取一千個不重複的字編成韻文，供皇子學書法與識字。內容涉天文、地理、歷史、倫理修身。與《三字經》《百家姓》合稱「三百千」。', tip:'關鍵字：南朝梁周興嗣、王羲之書法、1000個不重複字、「三百千」。' },
+  { cat:'古代作品', title:'《弟子規》', key:'清代・李毓秀｜三字一句・兩句一韻', detail:'依據《論語》「弟子入則孝，出則弟，謹而信，泛愛眾，而親仁，行有餘力，則以學文」思想展開，闡述兒童在家、在外、待人接物、求學等禮儀規範。', tip:'關鍵字：清代李毓秀、依《論語》思想、三字一句兩句一韻。' },
+  { cat:'古代作品', title:'《朱子家訓》', key:'清代・朱用純（號柏廬）｜又稱《朱柏廬治家格言》', detail:'約五百多字，以家庭倫理和修身治家為主要內容，闡明勤儉持家、尊敬長輩、鄰里和睦、謹慎處世等道理。', tip:'關鍵字：清代朱用純（號柏廬）、勤儉持家與家庭倫理、約500字。' },
+  { cat:'古代作品', title:'《千家詩》', key:'源流與南宋劉克莊有關｜唐宋近體詩', detail:'選錄唐宋名家名篇，以近體詩（絕句、律詩）為主。源流與南宋劉克莊《分門纂類唐宋時賢千家詩選》有關，現存選詩約二百餘首，題材包括山水田園、送別懷人、詠物寫景、懷古傷今。', tip:'關鍵字：唐宋近體詩（絕句律詩）、南宋劉克莊、約200餘首。' },
+  { cat:'古代作品', title:'《三字經》', key:'相傳成書於宋代（多認為與王應麟有關）', detail:'採用三字一句韻文形式，朗朗上口。內容包括教育、倫理、歷史、天文、地理、人物故事和道德規範。「三百千」之一。', tip:'關鍵字：宋代、王應麟、三字一句韻文、「三百千」之一。' },
+  // 澳門非遺 (8)
+  { cat:'澳門非遺', title:'葡撻製作技藝', key:'澳門代表性飲食文化', detail:'以麵粉、牛油、雞蛋、牛奶、忌廉和砂糖等製成，主要包括「製作酥皮」與「調配蛋漿」兩部分。撻皮層次分明酥鬆，蛋漿焦香金黃嫩滑。', tip:'留意兩大工序：製作酥皮＋調配蛋漿。' },
+  { cat:'澳門非遺', title:'魚行醉龍節', key:'農曆四月初七、初八｜鮮魚行業', detail:'又稱「澳門魚行醉龍醒獅大會」，包括醉龍舞、醒獅、巡遊和派發「龍船頭長壽飯」。體現澳門漁業社群團結精神與民間信俗。', tip:'時間：農曆四月初七、初八；特色：醉龍舞＋龍船頭長壽飯。' },
+  { cat:'澳門非遺', title:'涼茶配製', key:'嶺南保健智慧｜粵港澳', detail:'與濕熱氣候及生活習慣密切相關，以中醫養生理論為基礎，使用多種中草藥配製，具清熱解毒、生津止渴、祛火除濕功效。', tip:'功效：清熱解毒、生津止渴、祛火除濕。' },
+  { cat:'澳門非遺', title:'木雕―神像雕刻', key:'漁民信仰與廟宇文化', detail:'澳門漁業曾佔重要地位，海上作業風險高，漁民普遍敬奉神明祈求平安，會在船上安放神像祈求出海順利、化險為夷。', tip:'聯繫澳門漁民出海平安信仰與廟宇文化。' },
+  { cat:'澳門非遺', title:'竹昇麵製作技藝', key:'竹竿壓打麵團｜20世紀70年代後機械化', detail:'師傅利用竹竿壓打全蛋麵團使麵條爽口彈牙。20世紀70年代後澳門製麵業逐漸機械化而式微，現仍有少數麵家保留此技藝。', tip:'重點年份：20世紀70年代後機械化，竹竿壓打爽口彈牙。' },
+  { cat:'澳門非遺', title:'澳門哪吒信俗', key:'三百多年歷史｜農曆五月十八哪吒誕', detail:'為祈求辟瘟保安、社區和諧，柿山哪吒古廟與大三巴哪吒廟等地舉行開印儀式、建醮祈福、神像出巡、神功戲和求哪吒印符等賀誕活動。', tip:'農曆五月十八哪吒誕；柿山＆大三巴哪吒廟；開印／出巡／神功戲／印符。' },
+  { cat:'澳門非遺', title:'龍鬚糖製作技藝', key:'口傳身授・傳統點心', detail:'師傅把糖膠反覆拉伸成細如龍鬚的糖絲，再包入花生、芝麻、椰絲等餡料，口感鬆化香甜，多年來以口傳身授延續技藝。', tip:'糖膠拉伸成絲＋花生芝麻椰絲餡＋口傳身授。' },
+  { cat:'澳門非遺', title:'南音說唱', key:'粵語曲藝｜20世紀50年代電台廣播', detail:'流傳於珠三角，過去不少南音藝人為盲人，以粵語說唱故事反映底層人物困境與悲歡離合。20世紀50年代曾在澳門綠邨電台及香港電台播出，60年代初停播。', tip:'盲人藝人、粵語說唱、50年代澳門綠邨電台、60年代初停播。' }
+];
+
+const EXTRA_SCOPE = [
+  { id:'poem-ganyu', title:'默寫／詳讀：《感遇》（張九齡・其一）', tag:'待核對校本', text:'蘭葉春葳蕤，桂華秋皎潔。\n欣欣此生意，自爾為佳節。\n誰知林棲者，聞風坐相悅。\n草木有本心，何求美人折？', note:'詩人以蘭桂自比，表現高潔情操與淡泊名利（託物言志）。請核對學校課本版本是否選此首。' },
+  { id:'poem-xisai', title:'默寫／詳讀：《西塞山懷古》（劉禹錫）', tag:'待核對校本', text:'王濬樓船下益州，金陵王氣黯然收。\n千尋鐵鎖沉江底，一片降幡出石頭。\n人世幾回傷往事，山形依舊枕寒流。\n今逢四海為家日，故壘蕭蕭蘆荻秋。', note:'七言律詩，藉晉滅吳的歷史說明國家興亡在於人謀而非天險，抒發懷古幽情。' },
+  { id:'poem-you', title:'默寫／自讀：《遊山西村》（陸游）', tag:'待核對校本', text:'莫笑農家臘酒渾，豐年留客足雞豚。\n山重水複疑無路，柳暗花明又一村。\n簫鼓追隨春社近，衣冠簡樸古風存。\n從今若許閑乘月，拄杖無時夜叩門。', note:'名句「山重水複疑無路，柳暗花明又一村」寫景中寓含困境現轉機的哲理。' },
+  { id:'poem-congjun', title:'自讀：《從軍行》（王昌齡・其四）', tag:'待核對校本', text:'青海長雲暗雪山，孤城遙望玉門關。\n黃沙百戰穿金甲，不破樓蘭終不還。', note:'七言絕句，前兩句寫邊塞蒼涼壯闊景色，後兩句抒發戍邊將士誓死報國的豪情壯志。' }
+];
+
+const GRAMMAR_CARDS = [
+  { title:'語基：是字句（判斷句）', badge:'待核對校本', body:'格式：主語 ＋「是」＋ 賓語（或「不是」）。作用：表示判斷、說明人或事物的性質、類別或關係。例：「《狂人日記》是魯迅創作的短篇小說。」「我是中學生。」注意區分表示存在（如「滿身是汗」）與表示判斷的「是」。' },
+  { title:'語基：存現句（存在／出現／消失）', badge:'待核對校本', body:'格式：處所詞／時間詞 ＋ 動詞（在、有、出現、來、走、飄著、坐著等）＋ 存現賓語（人或事物）。作用：說明某處存在、出現或消失了某人某物。例：「牆上發現一個小黑點。」「臺上坐著主席團。」「門口走進來一個人。」' },
+  { title:'詳讀：《孔乙己》（魯迅）重點', badge:'待核對校本', body:'選自《吶喊》。主人公孔乙己是站著喝酒而穿長衫的唯一的人，受封建科舉制度毒害，迂腐、好喝懶做卻又善良。小說通過小夥計的視角，以「笑聲」貫穿悲劇（眾人取笑、丁舉人毒打），揭露封建科舉制度對知識分子的摧殘及世態炎涼、麻木不仁。' }
+];
+
+/* =========================
+   3. 題庫生成 (涵蓋所有附件 + 補充)
+   ========================= */
+const QUESTIONS = [
+  // --- 名句 1-8 ---
+  { id:'q-1', unit:'名句', type:'short', prompt:'名句 1（蘇軾《記承天寺夜遊》）：何夜無月？何處無竹柏？＿＿＿＿＿＿＿＿＿。', ans:'但少閑人如吾兩人者耳', exp:'原文：「何夜無月？何處無竹柏？但少閑人如吾兩人者耳。」留意「閑」與「耳」。', canto:'記住「但少閑人如吾兩人者耳」，最後係「耳」字！' },
+  { id:'q-2', unit:'名句', type:'short', prompt:'名句 2（蘇軾《記承天寺夜遊》）：庭下如積水空明，＿＿＿＿＿＿＿，蓋竹柏影也。', ans:'水中藻、荇交橫', exp:'原文：「庭下如積水空明，水中藻、荇交橫，蓋竹柏影也。」留意「藻、荇」中間有頓號。', canto:'「藻、荇交橫」比喻竹柏影子喺月光下交錯！' },
+  { id:'q-3', unit:'名句', type:'mc', prompt:'「天時不如地利，地利不如人和」出自哪一篇文章？', opts:['《得道多助，失道寡助》','《富貴不能淫》','《大道之行也》','《生於憂患，死於安樂》'], ans:0, exp:'出自《孟子・得道多助，失道寡助》，強調「人和」最重要。', canto:'講打仗天時地利人和，就係《得道多助，失道寡助》！' },
+  { id:'q-4', unit:'名句', type:'mc', prompt:'《得道多助，失道寡助》中「以天下之所順，攻親戚之所畔」的「畔」字意思是？', opts:['背叛（通「叛」）','田邊小路','湖畔','陪伴'], ans:0, exp:'「畔」通假字，通「叛」，指背叛。', canto:'「親戚之所畔」＝連親人都背叛佢！' },
+  { id:'q-5', unit:'名句', type:'short', prompt:'名句 6（《富貴不能淫》）：富貴不能淫，＿＿＿＿＿，威武不能屈。此之謂大丈夫。', ans:'貧賤不能移', exp:'原文：「富貴不能淫，貧賤不能移，威武不能屈。此之謂大丈夫。」', canto:'三個「不能」：富貴不能淫、貧賤不能移、威武不能屈！' },
+  { id:'q-6', unit:'名句', type:'mc', prompt:'「居天下之廣居，立天下之正位，行天下之大道」中的「廣居、正位、大道」分別比喻什麼？', opts:['仁、禮、義','忠、孝、信','天時、地利、人和','修身、齊家、治國'], ans:0, exp:'儒家思想中，廣居指「仁」，正位指「禮」，大道指「義」。', canto:'記口訣：廣居＝仁、正位＝禮、大道＝義。' },
+  { id:'q-7', unit:'名句', type:'mc', prompt:'《愚公移山》：「子子孫孫無窮匱也，而山不加增，何苦而不平？」中「何苦」的意思是？', opts:['何必擔心／愁','為何這麼辛苦','有什麼苦衷','怎能忍受苦楚'], ans:0, exp:'「何苦」在古漢語中指「何必擔心／怕什麼」。', canto:'愚公好樂觀：子孫無窮無盡，山又唔會長高，使乜擔心挖唔平？' },
+
+  // --- 成語 (54-57, 98-106) ---
+  ...IDIOM_PAIRS.map(p => ({
+    id:`ip-${p.id}`, unit:'成語', type:'mc',
+    prompt:`【近義成語辨析 ${p.id}】${p.pair}：${p.q}`,
+    opts:[p.ans, p.other], ans:0,
+    exp:`${p.same}${p.diff}`,
+    canto:`做近義成語辨析，要睇清楚佢問「側重邊一方面」呀！`
+  })),
+  { id:'id-98', unit:'成語', type:'mc', prompt:'形容「年老體弱、行動不靈便的樣子」是哪個成語？', opts:['老態龍鍾','麻木不仁','另請高明','李代桃僵'], ans:0, exp:'老態龍鍾（lǎo tài lóng zhōng）：形容年老體弱、行動不靈便的樣子。', canto:'「龍鍾」＝衰老行動唔靈便。' },
+  { id:'id-99', unit:'成語', type:'mc', prompt:'「李代桃僵」語出古樂府《雞鳴》，現今多借指什麼意思？', opts:['以此代彼或代人受過','兄弟之間互相猜忌','春天桃李盛開的景象','因小失大、得不償失'], ans:0, exp:'李代桃僵（lǐ dài táo jiāng）：原指李樹代桃樹受蟲害枯死，後借指以此代彼或代人受過。', canto:'李樹代桃樹死 → 代人受過！' },
+  { id:'id-100', unit:'成語', type:'mc', prompt:'「他為了這部作品，真是＿＿＿＿，終於大獲成功。」橫線處最適合填哪個成語？', opts:['瀝盡心血','立竿見影','走馬觀花','苟且偷安'], ans:0, exp:'瀝盡心血：比喻付出了全部精力，多形容為事業、文藝創作等盡心竭力。', canto:'創作付出全部精力＝瀝盡心血（瀝＝滴）。' },
+  { id:'id-101', unit:'成語', type:'mc', prompt:'「這帖良藥一下肚，果然＿＿＿＿，痛楚很快便消退了。」橫線處最適合填哪個成語？', opts:['立竿見影','浮光掠影','絡繹不絕','美不勝收'], ans:0, exp:'立竿見影：比喻立見功效。', canto:'即刻見效＝立竿見影。' },
+  { id:'id-102', unit:'成語', type:'mc', prompt:'下列哪個成語的粵音提示正確？', opts:['絡繹（粵音：液）不絕','馬革裹（粵音：懷）屍','浮光掠（粵音：亮）影','苟（粵音：夠）且偷安'], ans:0, exp:'校本粵音提示：絡繹（液）、馬革裹（果）屍、浮光掠（略）影、苟（九）且偷安。', canto:'呢幾個粵音字成日考：絡「液」、馬革「果」屍、浮光「略」影、「九」且偷安！' },
+  { id:'id-103', unit:'成語', type:'mc', prompt:'「馬革裹屍」中的「革」字是什麼意思？', opts:['皮（馬皮）','改革','甲冑','戰爭'], ans:0, exp:'馬革裹屍（mǎ gé guǒ shī）：用馬皮把屍體包裹起來，指將士戰死沙場。革＝皮。', canto:'「皮革」個「革」，即係馬皮。' },
+  { id:'id-104', unit:'成語', type:'mc', prompt:'「展覽館內的書畫珍品＿＿＿＿，令人流連忘返。」最適合填入哪個成語？', opts:['美不勝收','麻木不仁','另請高明','痛改前非'], ans:0, exp:'美不勝收：美好的東西太多，一時看不過來。勝＝盡。', canto:'靚嘢多到睇唔晒＝美不勝收！' },
+
+  // --- 《惡蚊》自讀 ---
+  { id:'ew-1', unit:'惡蚊', type:'mc', prompt:'《惡蚊》的作者是誰？他曾出版過哪套著作？', opts:['冼為鏗；《談文字　說古今》','魯迅；《吶喊》','巴金；《激流三部曲》','老舍；《駱駝祥子》'], ans:0, exp:'《惡蚊》作者是澳門教育及文化界前輩冼為鏗，曾出版《談文字　說古今》第一至第五集。', canto:'記得《惡蚊》係澳門作家冼為鏗寫嘅！' },
+  { id:'ew-2', unit:'惡蚊', type:'mc', prompt:'《惡蚊》中，作者寫十多年前住近山樓下與近年搬到六樓的對比，作用是什麼？', opts:['襯托後來再次被惡蚊騷擾的煩惱與憤怒','說明六樓永遠不會有蚊子','強調自己經濟條件改善了','證明山區不適合人類居住'], ans:0, exp:'先寫搬到六樓「清靜寧謐」，再寫最近一個月惡蚊重臨，形成強烈反差與波瀾。', canto:'先寫好清靜，突然又被蚊咬，令文章更有起伏波瀾！' },
+  { id:'ew-3', unit:'惡蚊', type:'mc', prompt:'作者點燃蚊香後，為什麼最後還是將蚊香熄滅？', opts:['因為多年過著清靜生活，鼻子受不了蚊香刺激','因為蚊香已經燒完','因為蚊香對蚊子完全無效','因為擔心引發火災'], ans:0, exp:'原文：「我竟然忍受不住蚊香的氣味……鼻子就感到異樣的刺激，全無睡意。我祗得將蚊香熄滅。」', canto:'原文寫佢鼻子受唔住蚊香刺激，最後要靠「翻箱倒篋」搵出電子蚊香器！' },
+  { id:'ew-4', unit:'惡蚊', type:'mc', prompt:'《惡蚊》末段引述魯迅先生的話並說「無奈整個環境都藏污納垢……要想牠們絕子絕孫，談何容易？」，這運用了什麼寫作手法？', opts:['借蚊諷世／以小見大，由蚊患引申對社會環境的深層反思','純粹說明環保清潔的重要','誇張讚美蚊子的生命力','首尾呼應交代搬屋計畫'], ans:0, exp:'作者借討厭惡蚊，由「整個環境藏污納垢」引發讀者對社會不良風氣或害群之馬的思考。', canto:'「藏污納垢」＋「絕子絕孫」唔單止講真蚊，仲有諷喻意味（以小見大）！' },
+
+  // --- 中國文學文化常識 ---
+  { id:'cl-1', unit:'文學常識', type:'mc', prompt:'中國現代文學史上「第一篇白話文短篇小說」是哪一部？', opts:['魯迅《狂人日記》','錢鍾書《圍城》','巴金《家》','老舍《駱駝祥子》'], ans:0, exp:'《狂人日記》寫於1918年4月，同年5月發表於《新青年》，是中國現代文學史上第一篇白話短篇小說。', canto:'魯迅《狂人日記》（1918年《新青年》）＝現代文學第一篇白話短篇小說！' },
+  { id:'cl-2', unit:'文學常識', type:'mc', prompt:'被譽為「新儒林外史」，以主角「方鴻漸」描寫知識分子婚戀與精神困境的小說是？', opts:['錢鍾書《圍城》','劉鶚《老殘遊記》','老舍《駱駝祥子》','金庸《天龍八部》'], ans:0, exp:'錢鍾書《圍城》（1947年出版）語言幽默機智、諷刺深刻，被譽為「新儒林外史」。', canto:'見到「方鴻漸」或「新儒林外史」就揀錢鍾書《圍城》！' },
+  { id:'cl-3', unit:'文學常識', type:'mc', prompt:'巴金《激流三部曲》包括哪三部作品？其中哪一部影響最大？', opts:['《家》、《春》、《秋》；以《家》影響最大','《家》、《園》、《夢》；以《夢》影響最大','《春》、《夏》、《秋》；以《春》影響最大','《霧》、《雨》、《電》；以《雨》影響最大'], ans:0, exp:'《激流三部曲》為《家》《春》《秋》，以高家為中心，《家》影響最大。', canto:'激流＝《家》《春》《秋》，《家》最出名！' },
+  { id:'cl-4', unit:'文學常識', type:'mc', prompt:'金庸《天龍八部》的書名取自佛教，具有什麼象徵意義？', opts:['象徵芸芸眾生','象徵八大武林門派','象徵八位皇帝','象徵八種神兵利器'], ans:0, exp:'《天龍八部》書名取自佛教「天龍八部」之說，象徵芸芸眾生。', canto:'佛教「天龍八部」象徵芸芸眾生！' },
+  { id:'cl-5', unit:'文學常識', type:'mc', prompt:'下列哪部作品是「清末四大譴責小說」之一，作者署名「洪都百鍊生」？', opts:['劉鶚《老殘遊記》','老舍《駱駝祥子》','錢鍾書《圍城》','巴金《家》'], ans:0, exp:'《老殘遊記》為清末四大譴責小說之一，作者劉鶚，署名洪都百鍊生，正編20回。', canto:'劉鶚《老殘遊記》＝清末四大譴責小說、洪都百鍊生！' },
+  { id:'cl-6', unit:'文學常識', type:'mc', prompt:'《駱駝祥子》的作者及主角職業分別是？', opts:['老舍；北京人力車夫','魯迅；私塾先生','巴金；報館記者','劉鶚；江湖醫生'], ans:0, exp:'老舍《駱駝祥子》以20世紀20年代北京為背景，描寫青年人力車夫祥子的悲慘人生。', canto:'老舍寫北京人力車夫祥子！' },
+  { id:'cl-7', unit:'文學常識', type:'mc', prompt:'合稱古代啟蒙讀物「三百千」的三部作品是？', opts:['《三字經》、《百家姓》、《千字文》','《三字經》、《百喻經》、《千家詩》','《弟子規》、《百家姓》、《千家詩》','《三字經》、《朱子家訓》、《千字文》'], ans:0, exp:'《三字經》《百家姓》《千字文》合稱「三百千」。', canto:'三百千＝三字經、百家姓、千字文！' },
+  { id:'cl-8', unit:'文學常識', type:'mc', prompt:'相傳梁武帝命人從「王羲之書法」中選取一千個不重複漢字編成韻文的啟蒙讀物是？', opts:['南朝梁・周興嗣《千字文》','北宋・《百家姓》','清代・李毓秀《弟子規》','南宋・劉克莊《千家詩》'], ans:0, exp:'南朝梁代周興嗣編撰《千字文》，由一千個不重複漢字組成。', canto:'周興嗣一夜白頭編《千字文》！' },
+  { id:'cl-9', unit:'文學常識', type:'mc', prompt:'清代李毓秀根據《論語》「弟子入則孝，出則弟……」思想編寫的啟蒙讀物是？', opts:['《弟子規》','《朱子家訓》','《三字經》','《千家詩》'], ans:0, exp:'《弟子規》為清代李毓秀編寫，三字一句、兩句一韻。', canto:'《弟子規》＝清代李毓秀，依《論語》！' },
+  { id:'cl-10', unit:'文學常識', type:'mc', prompt:'《千家詩》主要選錄哪個時期、哪種詩體的詩歌？', opts:['唐宋時期名家近體詩（絕句和律詩）','漢魏樂府古體詩','元明戲曲散曲','先秦《詩經》四言詩'], ans:0, exp:'《千家詩》主要選錄唐宋時期名家名篇，以近體詩（絕句、律詩）為主，約二百餘首。', canto:'《千家詩》＝唐宋近體詩（絕句＋律詩），同南宋劉克莊有關！' },
+
+  // --- 澳門非遺 ---
+  { id:'mc-1', unit:'澳門非遺', type:'mc', prompt:'「澳門魚行醉龍節」通常在農曆何時舉行？活動中會派發什麼特色食物？', opts:['農曆四月初七、初八；龍船頭長壽飯','農曆五月十八；葡撻','農曆八月十五；龍鬚糖','農曆正月初一；竹昇麵'], ans:0, exp:'魚行醉龍節在農曆四月初七、初八舉行，包括醉龍舞、醒獅、巡遊和派發「龍船頭長壽飯」。', canto:'醉龍節＝四月初七初八＋龍船頭長壽飯！' },
+  { id:'mc-2', unit:'澳門非遺', type:'mc', prompt:'「澳門哪吒信俗」已有三百多年歷史，哪吒誕是每年農曆幾月幾日？', opts:['農曆五月十八日','農曆四月初八日','農曆三月廿三日','農曆九月初九日'], ans:0, exp:'每年農曆五月十八日為哪吒誕，柿山哪吒古廟與大三巴哪吒廟會舉行賀誕活動。', canto:'哪吒誕＝農曆五月十八！記得柿山同大三巴兩間哪吒廟！' },
+  { id:'mc-3', unit:'澳門非遺', type:'mc', prompt:'澳門傳統「竹昇麵製作技藝」大約從何時起因製麵業機械化而逐漸式微？', opts:['20世紀70年代後','19世紀末','20世紀20年代','21世紀初'], ans:0, exp:'20世紀70年代後，澳門製麵行業逐漸機械化，傳統人手竹竿壓打技藝因而式微。', canto:'竹昇麵＝20世紀70年代後機械化！' },
+  { id:'mc-4', unit:'澳門非遺', type:'mc', prompt:'關於澳門非遺「南音說唱」，下列哪項描述正確？', opts:['以粵語演唱，20世紀50年代曾在澳門綠邨電台播出，60年代初停播','以葡語演唱，至今仍在電台每晚長篇連載','起源於清代北京皇宮，專供皇室欣賞','是一種結合木雕與神像的傳統節慶舞蹈'], ans:0, exp:'南音說唱以粵語演唱，過去多為盲人藝人，50年代曾在澳門綠邨電台及香港電台播出，60年代初停播。', canto:'南音說唱＝粵語＋盲人藝人＋50年代綠邨電台＋60年代初停播！' },
+  { id:'mc-5', unit:'澳門非遺', type:'mc', prompt:'澳門「木雕―神像雕刻」與本地哪一個行業和民俗信仰最密切相關？', opts:['漁業及漁民出海祈求平安的信俗','紡織業及婚嫁習俗','造船業與端午龍舟競賽','茶葉貿易與品茗文化'], ans:0, exp:'澳門開埠以來漁業佔重要地位，海上風險高，漁民會在船上安放神像祈求出海順利、化險為夷。', canto:'漁民出海風險高 → 敬奉神明、船上放神像保平安！' },
+
+  // --- 測驗範圍補充：古詩詞 / 孔乙己 / 語基 ---
+  { id:'ex-1', unit:'範圍補充', type:'mc', prompt:'【待核對校本】《西塞山懷古》「王濬樓船下益州，金陵王氣黯然收」中，「金陵」是指哪個朝代的都城？', opts:['三國東吳（孫吳）','唐朝','北宋','清朝'], ans:0, exp:'西晉王濬率水軍順流而下攻滅東吳，金陵（今南京）是東吳都城。', canto:'晉滅東吳：千尋鐵鎖沉江底，一片降幡出石頭！' },
+  { id:'ex-2', unit:'範圍補充', type:'mc', prompt:'【待核對校本】《遊山西村》中「山重水複疑無路，柳暗花明又一村」現多用來比喻什麼？', opts:['在困境中堅持下去，往往會出現新的希望與轉機','鄉村風景非常迷人，令人流連忘返','迷路時一定要尋找柳樹作為方向','農村生活純樸而貧苦'], ans:0, exp:'詩句原寫山間行路峰迴路轉，後世常用來比喻困境中出現轉機。', canto:'山重水複＝困境，柳暗花明＝轉機希望！' },
+  { id:'ex-3', unit:'範圍補充', type:'mc', prompt:'【待核對校本】下列哪一句屬於語基中的「存現句」？', opts:['牆上發現一個小黑點。','《狂人日記》是魯迅的作品。','他每天早上都準時上學。','我們應該愛護澳門的文化遺產。'], ans:0, exp:'「牆上（處所）＋發現（動詞）＋一個小黑點（存現賓語）」表示某處存在／出現某事物，是存現句；B 是「是字句」。', canto:'存現句公式：地方/時間 ＋ 動詞 ＋ 出現/存在嘅事物！' },
+  { id:'ex-4', unit:'範圍補充', type:'mc', prompt:'【校本範圍補充】魯迅《孔乙己》中，孔乙己被描寫為「站著喝酒而穿長衫的唯一的人」，這寫法反映了什麼？', opts:['他既貧困落魄（站著喝酒），又放不下讀書人的虛榮架子（穿長衫）','他因為腿腳受傷無法坐下','他故意模仿富商的穿著風格','他深受咸亨酒店老闆的敬重'], ans:0, exp:'穿長衫是讀書人身份象徵，站著喝酒則是短衣幫窮苦人的位置，形成強烈的矛盾與悲劇感。', canto:'又窮又死要面子（讀書人架子）＝孔乙己最大嘅悲劇矛盾！' },
+  { id:'ex-5', unit:'範圍補充', type:'mc', prompt:'【校本範圍補充】張九齡《感遇》中「草木有本心，何求美人折」主要抒發什麼情懷？', opts:['以蘭桂自比，表現高潔情操與淡泊名利、不求顯達的志趣','埋怨春天太短、秋天太冷','希望得到美人採摘並插在瓶中','描寫庭園種植花草的樂趣'], ans:0, exp:'詩人託物言志，藉蘭桂散發幽香出於天性（本心），比喻君子修養品德並非為了博取賞識。', canto:'「草木有本心，何求美人折」＝託物言志，保持高潔本心，唔刻意討好別人！' },
+  { id:'ex-6', unit:'範圍補充', type:'mc', prompt:'【校本範圍補充】王昌齡《從軍行》（其四）中「黃沙百戰穿金甲，不破樓蘭終不還」表現了將士怎樣的精神？', opts:['雖身經百戰、環境艱苦，仍誓死報國、堅定不屈的豪情','厭倦戰爭，渴望立即退伍回家','讚美大漠黃沙與雪山的風景','害怕樓蘭敵軍強大而猶豫不前'], ans:0, exp:'「穿金甲」寫戰鬥頻繁艱苦，「不破樓蘭終不還」則展現破敵報國的堅決誓言。', canto:'金甲都磨穿埋，唔打贏絕唔返屋企 → 誓死報國嘅豪情！' },
+  { id:'ex-7', unit:'範圍補充', type:'mc', prompt:'【校本範圍補充】下列哪一句屬於語基中的「是字句」（判斷句）？', opts:['澳門是一個融合中西文化的城市。','操場上站著許多同學。','昨天晚上突然下了一場大雨。','桌子上放著幾本中文筆記。'], ans:0, exp:'「澳門（主語）＋ 是（判斷動詞）＋ 一個融合中西文化的城市（賓語）」表示判斷；其餘三句主語均為時間或處所詞，屬於存現句。', canto:'判斷「A 是 B」就係是字句；「某地方/時間＋出現/存在＋某事物」就係存現句！' }
+];
+
+/* =========================
+   4. 狀態管理 (localStorage)
+   ========================= */
+const STORAGE_KEY = 'amber_chi_t2_test1_v1';
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { bestScore: 0, passed: false, attempts: [], wrongIds: [], masteredIds: [], totalDone: 0 };
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let activeTab = 'home';
+let studyCat = '全部';
+let quizSession = null;
+let timerHandle = null;
+let reciteId = 'quotes-core';
+let reciteLevel = 1;
+let matchState = null;
+
+const TABS = [
+  { id:'home', label:'🏠 總覽闖關' },
+  { id:'study', label:'📖 互動溫習卡' },
+  { id:'ewen', label:'🦟 《惡蚊》精讀' },
+  { id:'recite', label:'✍️ 漸進默寫' },
+  { id:'game', label:'🎮 配對消消樂' },
+  { id:'practice', label:'⚡ 分類練習' },
+  { id:'exam', label:'🏆 模擬大測 (90分通關)' },
+  { id:'wrong', label:'📕 錯題本' }
+];
+
+function renderNav() {
+  const nav = document.getElementById('navTabs');
+  nav.innerHTML = TABS.map(t => {
+    const badge = t.id === 'wrong' && state.wrongIds.length
+      ? `<span class="badge">${state.wrongIds.length}</span>` : '';
+    return `<button class="nav-tab ${activeTab === t.id ? 'active' : ''}" onclick="goTab('${t.id}')">${t.label}${badge}</button>`;
+  }).join('');
+}
+
+function goTab(id) {
+  SFX.click();
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  activeTab = id;
+  renderNav();
+  renderApp();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================
+   5. 頁面渲染
+   ========================= */
+function renderApp() {
+  const app = document.getElementById('app');
+  if (activeTab === 'home') renderHome(app);
+  else if (activeTab === 'study') renderStudy(app);
+  else if (activeTab === 'ewen') renderEwen(app);
+  else if (activeTab === 'recite') renderRecite(app);
+  else if (activeTab === 'game') renderMatchGame(app);
+  else if (activeTab === 'practice') renderPracticeSetup(app);
+  else if (activeTab === 'exam') renderExamIntro(app);
+  else if (activeTab === 'quiz-run') renderQuizQuestion(app);
+  else if (activeTab === 'wrong') renderWrongBook(app);
+}
+
+function renderHome(app) {
+  const pct = Math.min(100, Math.round((state.bestScore / 90) * 100));
+  app.innerHTML = `
+    <section class="hero">
+      <div>
+        <span class="tag tag-core">12月8日（二）中文大測一</span>
+        <span class="tag tag-jade">初二第二段</span>
+        <h1>Amber 林心悠，一齊衝上 90 分通關！</h1>
+        <p>已經幫你整理好五份校本資料：<strong>名句（1–8）</strong>、<strong>成語（54–57 及 98–106）</strong>、<strong>《惡蚊》自讀</strong>、<strong>中國文學常識與澳門非遺</strong>，亦附有《感遇》《西塞山懷古》《遊山西村》默寫及語基補充。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="startExam()">🏆 立即挑戰模擬大測</button>
+          <button class="btn btn-jade" onclick="goTab('study')">📖 先溫習互動字卡</button>
+          <button class="btn btn-outline" onclick="goTab('game')">🎮 玩配對消消樂</button>
+        </div>
+      </div>
+      <div class="goal-box">
+        <div style="font-size:13px;font-weight:700;color:var(--ink-muted)">模擬測驗最高分（目標：90 分）</div>
+        <div class="goal-score ${state.passed ? 'passed' : ''}">${state.bestScore} <span style="font-size:18px">/ 100</span></div>
+        <div class="progress-track"><div class="progress-fill ${state.passed ? 'passed' : ''}" style="width:${pct}%"></div></div>
+        <div style="font-size:13px;font-weight:700;color:${state.passed ? 'var(--jade)' : 'var(--seal)'}">
+          ${state.passed ? '🎉 恭喜 Amber 已達成 90 分通關！繼續保持！' : `距離 90 分通關目標仲差 ${Math.max(0, 90 - state.bestScore)} 分，加油！`}
+        </div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:8px">
+          已掌握題目：${state.masteredIds.length} / ${QUESTIONS.length} 題 ・ 待重溫錯題：${state.wrongIds.length} 題
+        </div>
+      </div>
+    </section>
+
+    <h2 class="serif" style="margin:0 0 12px">📚 測驗範圍溫習地圖</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag tag-core">必考附件 1</span>
+        <h3>名句（1–8）</h3>
+        <p style="font-size:14px;color:var(--ink-muted)">《記承天寺夜遊》《得道多助，失道寡助》《富貴不能淫》《愚公移山》（附 9–24 延伸）。</p>
+        <button class="btn btn-outline btn-sm" onclick="studyCat='名句';goTab('study')">去溫名句 →</button>
+      </div>
+      <div class="card">
+        <span class="tag tag-core">必考附件 2</span>
+        <h3>成語辨析與重點</h3>
+        <p style="font-size:14px;color:var(--ink-muted)">近義辨析 54–57（浮光掠影等）＋ 重點成語 98–106（老態龍鍾至美不勝收）＋粵音提示。</p>
+        <button class="btn btn-outline btn-sm" onclick="studyCat='成語';goTab('study')">去溫成語 →</button>
+      </div>
+      <div class="card">
+        <span class="tag tag-core">必考附件 3</span>
+        <h3>《惡蚊》（自讀）</h3>
+        <p style="font-size:14px;color:var(--ink-muted)">澳門作家冼為鏗作品。點擊原文重點詞語即時彈出解釋，掌握「以小見大」主旨。</p>
+        <button class="btn btn-outline btn-sm" onclick="goTab('ewen')">精讀《惡蚊》→</button>
+      </div>
+      <div class="card">
+        <span class="tag tag-jade">必考附件 4</span>
+        <h3>中國文學與澳門非遺</h3>
+        <p style="font-size:14px;color:var(--ink-muted)">6 部近現當代名著、6 部古代啟蒙經典（「三百千」等）、8 項澳門非遺全收錄。</p>
+        <button class="btn btn-outline btn-sm" onclick="studyCat='文學與非遺';goTab('study')">去溫常識 →</button>
+      </div>
+      <div class="card">
+        <span class="tag tag-gold">範圍圖補充</span>
+        <h3>古詩詞默寫＋語基</h3>
+        <p style="font-size:14px;color:var(--ink-muted)">《感遇》《西塞山懷古》《遊山西村》漸進遮字默寫，加上「是字句／存現句」及《孔乙己》重點。</p>
+        <button class="btn btn-outline btn-sm" onclick="goTab('recite')">去練默寫 →</button>
+      </div>
+      <div class="card">
+        <span class="tag tag-indigo">遊戲與紀錄</span>
+        <h3>成績紀錄與備份</h3>
+        <p style="font-size:14px;color:var(--ink-muted)">已進行 ${state.attempts.length} 次模擬/練習。可匯出進度或重設紀錄。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="exportProgress()">匯出進度</button>
+          <button class="btn btn-outline btn-sm" onclick="if(confirm('確定重設所有進度嗎？')){localStorage.removeItem(STORAGE_KEY);state=loadState();renderNav();renderApp();}">重設</button>
+        </div>
+      </div>
+    </div>
+    ${renderAttemptHistory()}
+  `;
+}
+
+function renderAttemptHistory() {
+  if (!state.attempts.length) return '';
+  return `
+    <div class="card" style="margin-top:20px">
+      <h3 style="margin:0 0 10px">📈 最近測驗紀錄</h3>
+      <div style="display:grid;gap:8px">
+        ${state.attempts.slice(0, 6).map(a => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg-soft);border-radius:10px;font-size:14px">
+            <span><strong>${a.mode}</strong> ・ ${new Date(a.ts).toLocaleString('zh-Hant')}</span>
+            <span style="font-weight:800;color:${a.score >= 90 ? 'var(--jade)' : 'var(--seal)'}">${a.score} 分 ${a.score >= 90 ? '🏆 通關' : '💪 繼續衝'}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* --- 互動溫習卡 --- */
+function renderStudy(app) {
+  const cats = ['全部', '名句', '名句延伸(9-24)', '成語', '文學與非遺', '語基與課文補充'];
+  let cardsHtml = '';
+
+  if (studyCat === '全部' || studyCat === '名句') {
+    cardsHtml += `<h2 class="serif">📜 名句（1–8 必考範圍）</h2><div class="grid-2">` +
+      QUOTES_CORE.map(q => flipCardHtml(`q-${q.id}`, `<span class="tag tag-core">名句 ${q.id}</span>`, q.text, `${q.source}`, `<p><strong>白話譯意：</strong>${q.meaning}</p><p style="color:var(--jade)"><strong>💡 記憶貼士：</strong>${q.canto}</p>`, q.text)).join('') + `</div>`;
+  }
+  if (studyCat === '名句延伸(9-24)') {
+    cardsHtml += `<h2 class="serif">📜 名句延伸（第二段 9–24）</h2><div class="grid-2">` +
+      QUOTES_EXTRA.map(q => flipCardHtml(`qe-${q.id}`, `<span class="tag tag-indigo">名句 ${q.id}</span>`, q.text, `${q.source}`, `<p><strong>白話譯意：</strong>${q.meaning}</p>`, q.text)).join('') + `</div>`;
+  }
+  if (studyCat === '全部' || studyCat === '成語') {
+    cardsHtml += `<h2 class="serif" style="margin-top:24px">🀄 常見近義成語辨析（54–57）</h2><div class="grid-2">` +
+      IDIOM_PAIRS.map(p => flipCardHtml(`ip-${p.id}`, `<span class="tag tag-gold">近義 ${p.id}</span>`, p.pair, '點擊查看異同辨析', `<p><strong>相同點：</strong>${p.same}</p><p><strong>不同點：</strong>${p.diff}</p>`, p.pair)).join('') + `</div>`;
+    cardsHtml += `<h2 class="serif" style="margin-top:24px">🀄 重點成語（98–106）</h2><div class="grid-3">` +
+      IDIOMS_KEY.map(i => flipCardHtml(`ik-${i.id}`, `<span class="tag tag-core">成語 ${i.id}</span>`, i.word, `拼音：${i.pinyin}`, `<p><strong>釋義：</strong>${i.meaning}</p><p style="color:var(--jade)"><strong>💡 貼士：</strong>${i.canto}</p>`, i.word)).join('') + `</div>`;
+  }
+  if (studyCat === '全部' || studyCat === '文學與非遺') {
+    cardsHtml += `<h2 class="serif" style="margin-top:24px">🏮 中國文學文化常識 & 澳門非遺（共 20 項）</h2><div class="grid-3">` +
+      CULTURE_ITEMS.map((c, idx) => flipCardHtml(`cu-${idx}`, `<span class="tag ${c.cat==='澳門非遺'?'tag-jade':'tag-indigo'}">${c.cat}</span>`, c.title, c.key, `<p>${c.detail}</p><p style="color:var(--seal);font-size:13px"><strong>📌 必背：</strong>${c.tip}</p>`, `${c.title}。${c.key}`)).join('') + `</div>`;
+  }
+  if (studyCat === '全部' || studyCat === '語基與課文補充') {
+    cardsHtml += `<h2 class="serif" style="margin-top:24px">🧩 測驗範圍補充（語基與《孔乙己》）</h2><div class="grid-3">` +
+      GRAMMAR_CARDS.map((g, idx) => flipCardHtml(`gr-${idx}`, `<span class="tag tag-gold">${g.badge}</span>`, g.title, '點擊展開要點', `<p>${g.body}</p>`, g.title)).join('') + `</div>`;
+  }
+
+  app.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+      <div>
+        <h1 class="serif" style="margin:0">📖 互動溫習卡</h1>
+        <div style="font-size:13px;color:var(--ink-muted)">點擊任何卡片即可翻開詳解與粵語記憶貼士，仲可以按 🔊 聽朗讀！</div>
+      </div>
+    </div>
+    <div class="study-filters">
+      ${cats.map(c => `<button class="filter-chip ${studyCat === c ? 'active' : ''}" onclick="SFX.click();studyCat='${c}';renderApp()">${c}</button>`).join('')}
+    </div>
+    ${cardsHtml}
+  `;
+}
+
+function flipCardHtml(id, tag, title, sub, backHtml, speakStr) {
+  return `
+    <div class="flip-card" id="fc-${id}" onclick="toggleFlip('${id}')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div>${tag}</div>
+        <button class="pill-btn" style="padding:3px 9px;font-size:12px" onclick="event.stopPropagation();SFX.click();speakText('${speakStr.replace(/'/g, '')}')">🔊 讀出</button>
+      </div>
+      <div class="serif" style="font-size:18px;font-weight:700;margin:8px 0 4px">${title}</div>
+      <div style="font-size:13px;color:var(--ink-muted)">${sub}</div>
+      <div class="flip-answer" id="fa-${id}" style="display:none">${backHtml}</div>
+      <div class="flip-hint"><span>👆 點擊翻卡／收起</span></div>
+    </div>
+  `;
+}
+
+function toggleFlip(id) {
+  SFX.flip();
+  const el = document.getElementById(`fa-${id}`);
+  const card = document.getElementById(`fc-${id}`);
+  const open = el.style.display === 'none';
+  el.style.display = open ? 'block' : 'none';
+  card.classList.toggle('flipped', open);
+}
+
+/* --- 《惡蚊》互動精讀 --- */
+function renderEwen(app) {
+  const formattedParas = EWEN_DATA.paragraphs.map((p, idx) => {
+    const html = p.replace(/【(.*?)】/g, (_, w) => `<span class="vocab-hl" onclick="showVocab('${w}')">${w}</span>`);
+    return `<p style="margin:0 0 14px"><strong>(${idx + 1})</strong> ${html}</p>`;
+  }).join('');
+
+  app.innerHTML = `
+    <h1 class="serif" style="margin:0 0 6px">🦟 《惡蚊》（自讀）互動精讀</h1>
+    <p style="color:var(--ink-muted);margin:0 0 16px">點擊文中<span class="vocab-hl">黃色高亮詞語</span>即可查看解釋；讀完可以即時做幾題《惡蚊》理解練習！</p>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card"><span class="tag tag-jade">作者簡介</span><p style="margin:8px 0 0;font-size:14px">${EWEN_DATA.author}</p></div>
+      <div class="card"><span class="tag tag-core">課文導讀與主旨</span><p style="margin:8px 0 0;font-size:14px">${EWEN_DATA.guide}</p></div>
+    </div>
+    <div id="vocabBox"></div>
+    <div class="passage-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong class="serif" style="font-size:20px">課文原文</strong>
+        <button class="btn btn-outline btn-sm" onclick="SFX.click();speakText(EWEN_DATA.paragraphs.join('。'))">🔊 粵語朗讀全文</button>
+      </div>
+      ${formattedParas}
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn btn-primary" onclick="startUnitPractice('惡蚊')">⚡ 立即做《惡蚊》練習題</button>
+    </div>
+  `;
+}
+
+function showVocab(word) {
+  SFX.flip();
+  const meaning = EWEN_DATA.vocab[word] || '';
+  document.getElementById('vocabBox').innerHTML = `
+    <div class="vocab-popup" style="margin-bottom:14px">
+      <strong>📌 詞語解碼：【${word}】</strong>
+      <p style="margin:4px 0 0">${meaning}</p>
+    </div>
+  `;
+}
+
+/* --- 漸進默寫室 --- */
+function renderRecite(app) {
+  const items = [
+    { id:'quotes-core', title:'名句 1–8（大測一必考）', tag:'校本附件', text:QUOTES_CORE.map(q => `${q.id}. ${q.text}`).join('\n'), note:'涵蓋《記承天寺夜遊》《得道多助，失道寡助》《富貴不能淫》《愚公移山》。' },
+    ...EXTRA_SCOPE,
+    { id:'quotes-extra', title:'名句 9–24（第二段延伸）', tag:'校本附件', text:QUOTES_EXTRA.map(q => `${q.id}. ${q.text}`).join('\n'), note:'第二段測驗二及考試名句，學有餘力可提早預習。' }
+  ];
+  const current = items.find(x => x.id === reciteId) || items[0];
+  const levels = ['全文顯示', '隱藏部分字 (33%)', '只留句首提示', '全部隱藏默寫'];
+
+  let isStart = true;
+  const rendered = Array.from(current.text).map((ch, idx) => {
+    const isPunct = /[\s\n，。、？！：「」『』（）0-9.]/.test(ch);
+    const hide = !isPunct && (
+      reciteLevel === 3 ||
+      (reciteLevel === 2 && !isStart) ||
+      (reciteLevel === 1 && idx % 3 === 1)
+    );
+    if (!isPunct) isStart = false;
+    if (/[。？！\n]/.test(ch)) isStart = true;
+    return hide
+      ? `<span class="blank-char" onclick="SFX.click();this.classList.toggle('peek')" title="點擊偷看此字">${ch}</span>`
+      : ch;
+  }).join('');
+
+  app.innerHTML = `
+    <h1 class="serif" style="margin:0 0 6px">✍️ 漸進默寫室</h1>
+    <p style="color:var(--ink-muted);margin:0 0 14px">先讀熟 → 遮一半 → 只留句首 → 全隱藏喺紙上默寫！唔記得某個字可以<strong>直接點擊底線偷看</strong>。</p>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <select id="reciteSel" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);font-weight:700" onchange="SFX.click();reciteId=this.value;renderApp()">
+          ${items.map(it => `<option value="${it.id}" ${it.id===current.id?'selected':''}>${it.title}（${it.tag}）</option>`).join('')}
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="SFX.click();speakText(current.text)">🔊 語音朗讀</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+        ${levels.map((l, i) => `<button class="filter-chip ${reciteLevel===i?'active':''}" onclick="SFX.click();reciteLevel=${i};renderApp()">${l}</button>`).join('')}
+      </div>
+      <div class="recite-text">${rendered}</div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:12px 0 0">💡 ${current.note}</p>
+    </div>
+  `;
+}
+
+/* --- 配對消消樂遊戲 --- */
+function initMatchGame() {
+  const pool = [
+    ['何夜無月？何處無竹柏？', '《記承天寺夜遊》蘇軾'],
+    ['天時不如地利', '地利不如人和'],
+    ['老態龍鍾', '年老體弱行動不靈便'],
+    ['李代桃僵', '以此代彼或代人受過'],
+    ['瀝盡心血', '付出了全部精力'],
+    ['《狂人日記》', '魯迅・第一篇白話短篇小說'],
+    ['《圍城》', '錢鍾書・新儒林外史'],
+    ['魚行醉龍節', '農曆四月初七八・長壽飯'],
+    ['澳門哪吒信俗', '農曆五月十八・哪吒誕']
+  ].sort(() => Math.random() - 0.5).slice(0, 6);
+
+  const tiles = [];
+  pool.forEach(([a, b], idx) => {
+    tiles.push({ id: idx * 2, pairId: idx, text: a });
+    tiles.push({ id: idx * 2 + 1, pairId: idx, text: b });
+  });
+  tiles.sort(() => Math.random() - 0.5);
+  matchState = { tiles, selected: null, matched: new Set(), moves: 0, start: Date.now() };
+}
+
+function renderMatchGame(app) {
+  if (!matchState) initMatchGame();
+  const done = matchState.matched.size === matchState.tiles.length / 2;
+  app.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div>
+        <h1 class="serif" style="margin:0">🎮 配對消消樂</h1>
+        <div style="font-size:13px;color:var(--ink-muted)">將相關嘅名句、成語、作者或澳門非遺配成一對！已配對：${matchState.matched.size} / 6 ・ 步數：${matchState.moves}</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="SFX.click();initMatchGame();renderApp()">🔄 換一局新題</button>
+    </div>
+    ${done ? `
+      <div class="card" style="text-align:center;margin-bottom:16px;background:var(--jade-soft);border-color:var(--jade)">
+        <h2 style="margin:0 0 6px;color:var(--jade)">🎉 全部配對成功！</h2>
+        <p style="margin:0 0 12px">總共用了 ${matchState.moves} 步，用時 ${Math.round((Date.now()-matchState.start)/1000)} 秒！</p>
+        <button class="btn btn-jade" onclick="SFX.click();initMatchGame();renderApp()">再玩一局！</button>
+      </div>
+    ` : ''}
+    <div class="match-grid">
+      ${matchState.tiles.map(t => {
+        const isMatched = matchState.matched.has(t.pairId);
+        const isSel = matchState.selected && matchState.selected.id === t.id;
+        return `<button class="match-tile ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}" id="mt-${t.id}" onclick="pickTile(${t.id})" ${isMatched ? 'disabled' : ''}>${t.text}</button>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function pickTile(id) {
+  const tile = matchState.tiles.find(t => t.id === id);
+  if (!tile || matchState.matched.has(tile.pairId)) return;
+  if (!matchState.selected) {
+    SFX.click();
+    matchState.selected = tile;
+    renderApp();
+    return;
+  }
+  if (matchState.selected.id === tile.id) {
+    matchState.selected = null;
+    renderApp();
+    return;
+  }
+  matchState.moves++;
+  if (matchState.selected.pairId === tile.pairId) {
+    matchState.matched.add(tile.pairId);
+    matchState.selected = null;
+    SFX.correct(matchState.matched.size);
+    if (matchState.matched.size === matchState.tiles.length / 2) {
+      SFX.win();
+      launchConfetti();
+    }
+    renderApp();
+  } else {
+    SFX.wrong();
+    const prevId = matchState.selected.id;
+    matchState.selected = null;
+    renderApp();
+    [prevId, tile.id].forEach(eid => {
+      const el = document.getElementById(`mt-${eid}`);
+      if (el) el.classList.add('err');
+    });
+  }
+}
+
+/* --- 分類練習與模擬大測 --- */
+function renderPracticeSetup(app) {
+  const units = ['全部單元', '名句', '成語', '惡蚊', '文學常識', '澳門非遺', '範圍補充'];
+  app.innerHTML = `
+    <h1 class="serif" style="margin:0 0 6px">⚡ 分類刷題練習</h1>
+    <p style="color:var(--ink-muted);margin:0 0 18px">揀一個你想重點加強嘅單元，每題都有即時音效、詳解同「廣東話點記」貼士！</p>
+    <div class="grid-3">
+      ${units.map(u => {
+        const count = u === '全部單元' ? QUESTIONS.length : QUESTIONS.filter(q => q.unit === u).length;
+        return `
+          <div class="card">
+            <h3 style="margin:0 0 6px">${u}</h3>
+            <p style="font-size:13px;color:var(--ink-muted);margin:0 0 12px">題庫共有 ${count} 題</p>
+            <button class="btn btn-primary btn-sm" onclick="startUnitPractice('${u}')">開始練習 →</button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function startUnitPractice(unit) {
+  SFX.click();
+  const list = (unit === '全部單元' ? [...QUESTIONS] : QUESTIONS.filter(q => q.unit === unit)).sort(() => Math.random() - 0.5);
+  quizSession = { mode: `練習・${unit}`, isExam: false, queue: list, idx: 0, correct: 0, combo: 0, answered: false, wrongNow: [], secondsLeft: 0 };
+  activeTab = 'quiz-run';
+  renderNav();
+  renderApp();
+}
+
+function renderExamIntro(app) {
+  app.innerHTML = `
+    <div class="card" style="max-width:720px;margin:0 auto;text-align:center;padding:28px">
+      <span class="tag tag-core">90 分高分通關制</span>
+      <h1 class="serif" style="margin:10px 0">🏆 初二中文大測一・模擬測驗</h1>
+      <p style="color:var(--ink-muted)">系統會從名句、成語、惡蚊、中國文學常識、澳門非遺及語基補充中隨機抽出 <strong>20 題</strong>，限時 <strong>18 分鐘</strong>。</p>
+      <div style="background:var(--bg-soft);border-radius:14px;padding:16px;text-align:left;margin:18px 0;font-size:14px">
+        <div>🎯 <strong>通關要求</strong>：總分需達 <strong>90 分或以上</strong>（即最多只可錯 2 題！）先算正式完成挑戰。</div>
+        <div style="margin-top:6px">🎆 <strong>通關獎勵</strong>：達標即解鎖煙花慶祝、勝利凱旋曲及「林心悠 Amber 通關證書」。</div>
+        <div style="margin-top:6px">💪 <strong>未達標點算？</strong>：系統會分析失分單元並自動將錯題放入錯題本，重溫完再挑戰一次就得！</div>
+      </div>
+      <button class="btn btn-primary" style="font-size:16px;padding:13px 26px" onclick="startExam()">🚀 開始計時模擬大測</button>
+    </div>
+  `;
+}
+
+function startExam() {
+  SFX.click();
+  const list = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 20);
+  quizSession = { mode: '模擬大測', isExam: true, queue: list, idx: 0, correct: 0, combo: 0, answered: false, wrongNow: [], secondsLeft: 18 * 60 };
+  activeTab = 'quiz-run';
+  renderNav();
+  if (timerHandle) clearInterval(timerHandle);
+  timerHandle = setInterval(() => {
+    if (!quizSession || !quizSession.isExam) return;
+    quizSession.secondsLeft--;
+    const tp = document.getElementById('timerPill');
+    if (tp) tp.textContent = `⏱️ ${fmtTime(quizSession.secondsLeft)}`;
+    if (quizSession.secondsLeft <= 0) finishQuiz(true);
+  }, 1000);
+  renderApp();
+}
+
+function fmtTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function renderQuizQuestion(app) {
+  if (!quizSession || quizSession.idx >= quizSession.queue.length) {
+    finishQuiz(false);
+    return;
+  }
+  const q = quizSession.queue[quizSession.idx];
+  const pct = Math.round((quizSession.idx / quizSession.queue.length) * 100);
+  const letters = ['A', 'B', 'C', 'D'];
+
+  let bodyHtml = '';
+  if (q.type === 'mc') {
+    // Shuffle options deterministically per render? Store shuffled order on q._opts
+    if (!q._shuffled) {
+      const tagged = q.opts.map((t, i) => ({ t, ok: i === q.ans })).sort(() => Math.random() - 0.5);
+      q._shuffled = tagged;
+    }
+    bodyHtml = q._shuffled.map((o, i) => `
+      <button class="option-btn" id="opt-${i}" onclick="submitMC(${i})">
+        <span class="opt-letter">${letters[i]}</span>
+        <span>${o.t}</span>
+      </button>
+    `).join('');
+  } else {
+    bodyHtml = `
+      <input class="short-input" id="shortAns" placeholder="請輸入名句後半句（可省略標點測試）" onkeydown="if(event.key==='Enter')submitShort()">
+      <button class="btn btn-primary" onclick="submitShort()">提交答案</button>
+    `;
+  }
+
+  app.innerHTML = `
+    <div class="card" style="max-width:780px;margin:0 auto">
+      <div class="quiz-header">
+        <div>
+          <span class="tag tag-indigo">${quizSession.mode}</span>
+          <span class="tag tag-gold">${q.unit}</span>
+          <strong style="font-size:14px">第 ${quizSession.idx + 1} / ${quizSession.queue.length} 題</strong>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          ${quizSession.combo >= 2 ? `<span class="combo-pill">🔥 ${quizSession.combo} 連勝！</span>` : ''}
+          ${quizSession.isExam ? `<span class="timer-pill" id="timerPill">⏱️ ${fmtTime(quizSession.secondsLeft)}</span>` : ''}
+        </div>
+      </div>
+      <div class="progress-track" style="margin-bottom:18px"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <h2 class="serif" style="margin:0 0 18px;font-size:20px">${q.prompt}</h2>
+      <div id="qBody">${bodyHtml}</div>
+      <div id="qFeedback"></div>
+    </div>
+  `;
+}
+
+function submitMC(choiceIdx) {
+  if (quizSession.answered) return;
+  quizSession.answered = true;
+  const q = quizSession.queue[quizSession.idx];
+  const isOk = q._shuffled[choiceIdx].ok;
+  q._shuffled.forEach((o, i) => {
+    const btn = document.getElementById(`opt-${i}`);
+    btn.disabled = true;
+    if (o.ok) btn.classList.add('correct');
+    else if (i === choiceIdx) btn.classList.add('wrong');
+  });
+  recordAnswer(q, isOk);
+}
+
+function normStr(s) {
+  return s.replace(/[\s，。、？！：「」『』（）,.?!]/g, '').trim();
+}
+
+function submitShort() {
+  if (quizSession.answered) return;
+  const input = document.getElementById('shortAns').value;
+  if (!input.trim()) return;
+  quizSession.answered = true;
+  const q = quizSession.queue[quizSession.idx];
+  const isOk = normStr(input) === normStr(q.ans);
+  recordAnswer(q, isOk);
+}
+
+function recordAnswer(q, isOk) {
+  state.totalDone++;
+  if (isOk) {
+    quizSession.correct++;
+    quizSession.combo++;
+    SFX.correct(quizSession.combo);
+    if (!state.masteredIds.includes(q.id)) state.masteredIds.push(q.id);
+    state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+  } else {
+    quizSession.combo = 0;
+    SFX.wrong();
+    quizSession.wrongNow.push(q);
+    if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+  }
+  saveState();
+
+  const ansText = q.type === 'mc' ? q.opts[q.ans] : q.ans;
+  document.getElementById('qFeedback').innerHTML = `
+    <div class="feedback-box">
+      <div style="font-weight:800;font-size:16px;color:${isOk ? 'var(--jade)' : 'var(--seal)'}">
+        ${isOk ? '✅ 答啱咗！好叻女！' : '❌ 唔緊要，呢題已收入錯題本'}
+      </div>
+      <p style="margin:8px 0 4px"><strong>標準答案：</strong>${ansText}</p>
+      <p style="margin:0 0 8px;font-size:14px">${q.exp}</p>
+      <details style="font-size:14px;color:var(--indigo);margin-bottom:12px">
+        <summary style="cursor:pointer;font-weight:700">💡 用廣東話再記一次</summary>
+        <p style="margin:6px 0 0">${q.canto}</p>
+      </details>
+      <button class="btn btn-primary" onclick="nextQuestion()">
+        ${quizSession.idx + 1 >= quizSession.queue.length ? '查看成績結果 →' : '下一題 →'}
+      </button>
+    </div>
+  `;
+}
+
+function nextQuestion() {
+  SFX.click();
+  quizSession.idx++;
+  quizSession.answered = false;
+  quizSession.queue.forEach(q => { delete q._shuffled; });
+  renderApp();
+}
+
+function finishQuiz(expired) {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  const total = quizSession.queue.length;
+  const score = Math.round((quizSession.correct / total) * 100);
+  const passed = score >= 90;
+
+  state.attempts.unshift({ mode: quizSession.mode, score, ts: Date.now() });
+  state.attempts = state.attempts.slice(0, 20);
+  if (quizSession.isExam && score > state.bestScore) state.bestScore = score;
+  if (quizSession.isExam && passed) state.passed = true;
+  saveState();
+
+  if (passed) {
+    SFX.win();
+    launchConfetti();
+  }
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div style="max-width:760px;margin:0 auto">
+      ${passed ? `
+        <div class="certificate">
+          <div class="cert-seal">優</div>
+          <span class="tag tag-jade">🎉 挑戰成功・達標 90 分以上</span>
+          <h1 class="serif" style="margin:10px 0 4px">初二中文大測一・通關證書</h1>
+          <p style="font-size:16px;margin:0 0 12px">茲證明 <strong>林心悠 Amber</strong> 於「${quizSession.mode}」取得</p>
+          <div style="font-size:48px;font-weight:900;color:var(--jade);font-family:'Noto Serif TC',serif">${score} 分</div>
+          <p style="color:var(--ink-muted)">答對 ${quizSession.correct} / ${total} 題${expired ? '（時間到自動交卷）' : ''}・表現優秀，信心滿滿迎戰 12 月 8 日大測！</p>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px" class="no-print">
+            <button class="btn btn-jade" onclick="window.print()">🖨️ 列印 / 儲存證書</button>
+            <button class="btn btn-outline" onclick="goTab('home')">返回總覽</button>
+          </div>
+        </div>
+      ` : `
+        <div class="card" style="text-align:center;padding:28px">
+          <span class="tag tag-core">${expired ? '⏱️ 時間到' : '📊 測驗結算'}</span>
+          <h1 class="serif" style="margin:10px 0 4px">今次得分：${score} 分</h1>
+          <div style="font-size:15px;color:var(--ink-muted);margin-bottom:14px">答對 ${quizSession.correct} / ${total} 題</div>
+          <div style="background:var(--gold-soft);border-radius:14px;padding:16px;margin:0 auto 18px;max-width:520px">
+            <strong>💪 仲差 ${90 - score} 分就達到 90 分通關目標！</strong>
+            <p style="margin:6px 0 0;font-size:14px">每一次錯題都係幫你喺正式考試避開陷阱。建議先去「錯題本」重溫剛才出錯嘅題目，再挑戰多一次一定衝破 90 分！</p>
+          </div>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+            ${quizSession.wrongNow.length ? `<button class="btn btn-primary" onclick="retryWrongNow()">📕 立即重練今次錯題 (${quizSession.wrongNow.length}題)</button>` : ''}
+            <button class="btn btn-gold" onclick="startExam()">🔄 再戰模擬大測</button>
+            <button class="btn btn-outline" onclick="goTab('home')">返回總覽</button>
+          </div>
+        </div>
+      `}
+    </div>
+  `;
+  renderNav();
+}
+
+function retryWrongNow() {
+  SFX.click();
+  quizSession = { mode: '錯題特訓', isExam: false, queue: [...quizSession.wrongNow], idx: 0, correct: 0, combo: 0, answered: false, wrongNow: [], secondsLeft: 0 };
+  activeTab = 'quiz-run';
+  renderApp();
+}
+
+/* --- 錯題本 --- */
+function renderWrongBook(app) {
+  const wrongQs = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+  app.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+      <div>
+        <h1 class="serif" style="margin:0">📕 個人錯題本</h1>
+        <div style="font-size:13px;color:var(--ink-muted)">答錯嘅題目會自動收集喺度，答啱之後就會自動移出！</div>
+      </div>
+      ${wrongQs.length ? `<button class="btn btn-primary" onclick="startWrongPractice()">⚡ 一鍵重刷全部錯題 (${wrongQs.length}題)</button>` : ''}
+    </div>
+    ${wrongQs.length ? `<div class="grid-2">${wrongQs.map(q => `
+      <div class="card">
+        <span class="tag tag-core">${q.unit}</span>
+        <h3 style="margin:8px 0;font-size:16px">${q.prompt}</h3>
+        <p style="margin:0 0 6px;font-size:14px;color:var(--jade)"><strong>答案：</strong>${q.type==='mc'?q.opts[q.ans]:q.ans}</p>
+        <p style="margin:0;font-size:13px;color:var(--ink-muted)">${q.exp}</p>
+      </div>
+    `).join('')}</div>` : `
+      <div class="card" style="text-align:center;padding:36px">
+        <div style="font-size:40px">🌟</div>
+        <h3>暫時沒有錯題！</h3>
+        <p style="color:var(--ink-muted)">做練習或者模擬大測時如果有唔熟嘅題目，會自動紀錄喺呢度。</p>
+      </div>
+    `}
+  `;
+}
+
+function startWrongPractice() {
+  SFX.click();
+  const list = QUESTIONS.filter(q => state.wrongIds.includes(q.id)).sort(() => Math.random() - 0.5);
+  quizSession = { mode: '錯題本特訓', isExam: false, queue: list, idx: 0, correct: 0, combo: 0, answered: false, wrongNow: [], secondsLeft: 0 };
+  activeTab = 'quiz-run';
+  renderApp();
+}
+
+function exportProgress() {
+  SFX.click();
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'amber-chinese-term2-progress.json';
+  a.click();
+}
+
+/* =========================
+   6. 初始化與事件綁定
+   ========================= */
+document.getElementById('soundToggle').onclick = function() {
+  const on = SFX.toggle();
+  this.classList.toggle('active', on);
+  this.textContent = on ? '🔊 音效：開' : '🔇 音效：關';
+};
+document.getElementById('sealLogo').onclick = () => SFX.win();
+document.getElementById('voiceBtn').onclick = () => {
+  SFX.click();
+  speakText('林心悠 Amber，加油！你一定可以九十分以上通關！');
+};
+
+renderNav();
+renderApp();
+</script>
+</body>
+</html>
